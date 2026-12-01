@@ -1,0 +1,60 @@
+283. Move Zeroes 
+Problem
+Given an integer array nums, move all 0s to the end of the array while maintaining the order of the non-zero numbers.
+
+Do not create another array. Modify the original array.
+
+Example:
+Input:  [0,1,0,3,12]
+Output: [1,3,12,0,0]
+
+
+Java code
+class Solution {
+    public void moveZeroes(int[] nums) {
+        int j = 0;
+
+        for(int i = 0; i < nums.length; i++) {
+            if(nums[i] != 0) {
+                int temp = nums[i];
+                nums[i] = nums[j];
+                nums[j] = temp;
+                j++;
+            }
+        }
+    }
+}
+
+
+Simple explanation
+We use two variables:
+- i → checks every element.
+- j → remembers where the next non-zero number should be placed.
+Step-by-step
+1. Start j = 0.
+2. Run a loop using i.
+3. If nums[i] != 0, swap nums[i] and nums[j].
+4. Increase j by 1.
+5. If the number is 0, skip it.
+Dry run
+Input: [0,1,0,3,12]
+i	nums[i]	Action	Array
+0	0	Skip	[0,1,0,3,12]
+1	1	Swap, j++	[1,0,0,3,12]
+2	0	Skip	[1,0,0,3,12]
+3	3	Swap, j++	[1,3,0,0,12]
+4	12	Swap, j++	[1,3,12,0,0]
+
+Final Output: [1,3,12,0,0]
+How does swapping work?
+int temp = nums[i];
+nums[i] = nums[j];
+nums[j] = temp;
+
+
+- temp stores the current number.
+- nums[i] takes the value at nums[j].
+- nums[j] gets the stored number from temp.
+Complexity
+- Time complexity: \(O(n)\)
+- Space complexity: \(O(1)\)
