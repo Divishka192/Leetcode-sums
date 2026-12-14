@@ -1,0 +1,126 @@
+Fair Chocolates
+Chef has three boxes of chocolates, containing 
+A
+A, 
+B
+B and 
+C
+C chocolates. He wants to give all three boxes to his two children, so that both children get the same number of chocolates.
+
+Each box must be given whole to exactly one child (a box cannot be opened or split), and a child may get more than one box.
+
+Can Chef do it?
+
+Input Format
+A single line containing three space-separated integers 
+A
+A, 
+B
+B and 
+C
+C.
+
+Output Format
+Print YES if Chef can give the boxes so that both children get the same number of chocolates, otherwise print NO.
+
+You may print each letter in either uppercase or lowercase (for example, yes, Yes and YES are all accepted).
+
+Constraints
+1
+≤
+A
+,
+B
+,
+C
+≤
+100
+1≤A,B,C≤100
+Sample 1:
+Input
+Output
+1 2 3
+YES
+Explanation:
+Chef gives the box of 
+3
+3 to one child and the boxes of 
+1
+1 and 
+2
+2 to the other. Both children get 
+3
+3 chocolates.
+
+Sample 2:
+Input
+Output
+2 3 4
+NO
+Explanation:
+The possible splits give the children 
+(
+2
+,
+7
+)
+(2,7), 
+(
+3
+,
+6
+)
+(3,6), 
+(
+4
+,
+5
+)
+(4,5) or 
+(
+0
+,
+9
+)
+(0,9) chocolates. None of them is equal, so it is not possible.
+
+Sample 3:
+Input
+Output
+4 9 5
+YES
+Explanation:
+Chef gives the box of 
+9
+9 to one child and the boxes of 
+4
+4 and 
+5
+5 to the other. Both children get 
+9
+9 chocolates.
+
+
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		// your code goes here
+		Scanner sc=new Scanner(System.in);
+		int a=sc.nextInt();
+		int b=sc.nextInt();
+		int c=sc.nextInt();
+		if(a+b==c || b+c==a || a+c==b){
+		   
+		    System.out.println("YES");
+		}
+		else{
+		    System.out.println("NO");
+		}
+
+	}
+}
