@@ -1,0 +1,149 @@
+Shooting Streak
+Chef is playing a game in which he shoots at a target 
+N
+N times. You are given a binary string 
+S
+S of length 
+N
+N, where 
+S
+i
+S 
+i
+​
+  is 1 if Chef made the 
+i
+i-th shot (hit the target), and 0 if he missed it.
+
+Chef's score is initially 
+0
+0, and it changes as follows:
+
+Whenever Chef makes a shot and he also made the previous shot, his score increases by 
+2
+2.
+Whenever Chef makes a shot, but he missed the previous shot or this is his first shot, his score increases by 
+1
+1.
+Whenever Chef misses a shot, his score does not change.
+Find Chef's final score.
+
+Input Format
+The first line of input will contain a single integer 
+T
+T, denoting the number of test cases.
+Each test case consists of two lines of input.
+The first line of each test case contains a single integer 
+N
+N — the number of shots.
+The second line contains the binary string 
+S
+S.
+Output Format
+For each test case, output on a new line Chef's final score.
+
+Constraints
+1
+≤
+T
+≤
+100
+1≤T≤100
+2
+≤
+N
+≤
+100
+2≤N≤100
+S
+S has length 
+N
+N and consists only of the characters 0 and 1.
+Sample 1:
+Input
+Output
+3
+5
+11101
+4
+0110
+3
+000
+6
+3
+0
+Explanation:
+Test case 
+1
+1: Chef gets 
+1
+1 point for the first shot, since it has no previous shot. He gets 
+2
+2 points for each of the second and third shots. He misses the fourth shot, so he gets only 
+1
+1 point for the fifth shot. The final score is 
+1
++
+2
++
+2
++
+0
++
+1
+=
+6
+1+2+2+0+1=6.
+
+Test case 
+2
+2: Chef gets 
+1
+1 point for the second shot and 
+2
+2 points for the third shot, for a total of 
+3
+3.
+
+Test case 
+3
+3: Chef misses all the shots, so his score stays 
+0
+0.
+import java.util.*;
+import java.lang.*;
+import java.io.*;
+
+class Codechef
+{
+	public static void main (String[] args) throws java.lang.Exception
+	{
+		// your code goes here
+		Scanner sc=new Scanner(System.in);
+		int t=sc.nextInt();
+		while(t-->0){
+		    int n=sc.nextInt();
+		    String s=sc.next();
+		   
+		    int c=0;
+		    for(int i=0;i<s.length();i++){
+		        if(s.charAt(i)=='1'){
+		        if(i==0){
+		            
+		        
+		            c=c+1;
+		        }
+		        else if(s.charAt(i-1)=='1'){
+		            c=c+2;
+		        }
+		        else {
+		            c=c+1;
+		        }
+		        }
+		    }
+		
+
+System.out.println(c);
+}
+	}
+}
