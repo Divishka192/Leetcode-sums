@@ -1,0 +1,107 @@
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.DayOfWeek;
+
+class DateDemo {
+    public static void main(String[] args) {
+        LocalDate d1 = LocalDate.of(2025, 1, 1);
+        LocalDate d2 = LocalDate.of(2025, 2, 1);
+
+        Period diff = Period.between(d1, d2);
+        System.out.println("Difference in days: " + diff.getDays());
+
+        LocalDate today = LocalDate.now();
+        System.out.println("Next 7 days:");
+        for (int i = 0; i < 7; i++) {
+            LocalDate next = today.plusDays(i);
+            DayOfWeek day = next.getDayOfWeek();
+            System.out.println(next + " " + day);
+        }
+    }
+}
+
+
+
+class StringDemo {
+    public static void main(String[] args) {
+        String s = "Java is Amazing";
+
+        // Reverse sentence
+        String rev = "";
+        for (int i = s.length() - 1; i >= 0; i--) {
+            rev += s.charAt(i);
+        }
+        System.out.println("Reversed: " + rev);
+
+        // Count vowels
+        int vowels = 0;
+        for (char c : s.toLowerCase().toCharArray()) {
+            if ("aeiou".indexOf(c) != -1) vowels++;
+        }
+        System.out.println("Vowel count: " + vowels);
+
+        // Capital words
+        String[] words = s.split(" ");
+        System.out.println("Capital words:");
+        for (String w : words) {
+            if (Character.isUpperCase(w.charAt(0))) {
+                System.out.println(w);
+            }
+        }
+    }
+}
+class MarksDemo {
+    public static void main(String[] args) {
+        int[][] marks = {
+            {80, 90, 70},
+            {60, 75, 85},
+            {95, 88, 92}
+        };
+
+        for (int i = 0; i < marks.length; i++) {
+            int total = 0;
+            for (int j = 0; j < marks[i].length; j++) {
+                total += marks[i][j];
+            }
+            double avg = total / (double) marks[i].length;
+            System.out.println("Student " + (i+1) + " Total = " + total + " Avg = " + avg);
+        }
+
+        int highest = 0;
+        for (int[] row : marks) {
+            for (int m : row) {
+                if (m > highest) highest = m;
+            }
+        }
+        System.out.println("Highest Mark = " + highest);
+    }
+}
+class Student {
+    private String name;
+    private int age;
+
+    // getter
+    public String getName() { return name; }
+    public int getAge() { return age; }
+
+    // setter
+    public void setName(String n) { name = n; }
+    public void setAge(int a) { age = a; }
+}
+
+class EncapsulationDemo {
+    public static void main(String[] args) {
+        Student s = new Student();
+        s.setName("Divishka");
+        s.setAge(19);
+
+        System.out.println("Name: " + s.getName());
+        System.out.println("Age: " + s.getAge());
+    }
+}
+
+
+
+
+Extra Program 1: Date & Time (Days Difference + Next 7 Days)
+Extra Program 2: Strings (Reverse, Vowels, Capital Words)Extra Program 3: 2D Array (Marks, Total, Average, Highest)Extra Program 4: Encapsulation (Getters & Setters)
