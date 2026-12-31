@@ -1,0 +1,38 @@
+Question 2 – Contains Duplicate
+Easy
+ Array + HashSet
+
+
+Question: Given an integer array nums, return true if any element appears at least twice. Otherwise, return false.
+
+Example:
+Input: nums = [1,2,3,1]
+Output: true
+Java Answer
+import java.util.*;
+
+class Solution {
+    public boolean containsDuplicate(int[] nums) {
+        HashSet<Integer> set = new HashSet<>();
+
+        for (int i = 0; i < nums.length; i++) {
+            if (set.contains(nums[i])) {
+                return true;
+            }
+
+            set.add(nums[i]);
+        }
+
+        return false;
+    }
+}
+Explanation
+1. Create a HashSet to store elements.
+2. Traverse the array.
+3. Check whether the element already exists.
+4. If it exists, return true.
+5. Otherwise, add it to the HashSet.
+6. If the loop finishes, return false.
+Time Complexity: O(n)
+
+Space Complexity: O(n)
